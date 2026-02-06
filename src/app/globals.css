@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  /* Dark blue theme colors */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-500: #1e40af;
+  --blue-600: #1d4ed8;
+  --blue-700: #1e3a8a;
+  --blue-900: #1e3a8a;
+  --blue-950: #172554;
+  /* Dark gray scale */
+  --gray-50: #f9fafb;
+  --gray-100: #1f2937;
+  --gray-200: #111827;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --gray-950: #030712;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Dark theme overrides for prose */
+.prose {
+  @apply text-gray-300;
+}
+
+.prose h1 {
+  @apply text-3xl font-bold text-white mb-4;
+}
+
+.prose h2 {
+  @apply text-2xl font-bold text-white mb-3 mt-6;
+}
+
+.prose h3 {
+  @apply text-xl font-semibold text-white mb-2 mt-4;
+}
+
+.prose p {
+  @apply mb-4 leading-relaxed text-gray-300;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-blue-500 pl-4 italic text-gray-400 mb-4;
+}
+
+.prose code {
+  @apply bg-gray-800 text-blue-400 px-1 py-0.5 rounded text-sm;
+}
+
+.prose pre {
+  @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4 border border-gray-800;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0 text-gray-100;
+}
+
+.prose a {
+  @apply text-blue-400 hover:text-blue-300;
+}
+
+.prose table {
+  @apply w-full border-collapse mb-4;
+}
+
+.prose th, .prose td {
+  @apply border border-gray-700 px-4 py-2 text-left;
+}
+
+.prose th {
+  @apply bg-gray-800 font-semibold text-white;
+}
+
+.prose td {
+  @apply text-gray-300;
+}
+
+/* Custom scrollbar with dark blue theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--blue-600);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue-700);
+}
+
+/* Utility classes */
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* Hover transitions */
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+/* Glass effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Loading animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Pulse animation for badges */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Dark blue theme specific styles */
+.gradient-blue-dark {
+  background: linear-gradient(135deg, var(--gray-950) 0%, var(--blue-950) 50%, var(--blue-900) 100%);
+}
+
+.gradient-blue {
+  background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-600) 100%);
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-500) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-blue-gradient {
+  position: relative;
+}
+
+.border-blue-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+  border-radius: inherit;
+  padding: 2px;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+}
+
+/* Hover effects with dark blue theme */
+.hover-lift-blue {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift-blue:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(30, 64, 175, 0.3);
+  border-color: var(--blue-600);
+}
+
+/* Search input focus styles */
+.search-blue:focus {
+  outline: none;
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+}
+
+/* Card shadow effects */
+.shadow-blue {
+  box-shadow: 0 10px 25px rgba(30, 64, 175, 0.15);
+}
+
+.shadow-blue-lg {
+  box-shadow: 0 20px 40px rgba(30, 64, 175, 0.25);
+}
+
+/* Featured post badge */
+.badge-featured {
+  background: linear-gradient(135deg, var(--blue-700), var(--blue-600));
+  color: white;
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  animation: pulse 2s ease-in-out infinite;
+}
